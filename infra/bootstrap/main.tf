@@ -2,16 +2,7 @@
 # TODO (Team 10): fill account-specific values before applying
 # Run ONCE by leads only: terraform init && terraform apply
 
-terraform {
-  required_version = ">= 1.6.0"
-  required_providers {
-    aws = { source = "hashicorp/aws", version = "~> 5.0" }
-  }
-}
-
-provider "aws" {
-  region = var.aws_region
-}
+# terraform {} and provider "aws" are declared in versions.tf
 
 resource "aws_s3_bucket" "tf_state" {
   bucket = var.state_bucket_name

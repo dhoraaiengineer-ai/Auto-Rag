@@ -77,7 +77,11 @@ jobs:
           cd autorag-server
           uv run alembic upgrade head
         env:
+          # migrations/env.py imports `app` -- put autorag-server on the path.
+          PYTHONPATH: "."
           DATABASE_URL: "postgresql+asyncpg://postgres:postgres@localhost:5432/autorag_test"
+          REDIS_URL: "redis://localhost:6379"
+          JWT_SECRET_KEY: "ci-test-jwt-secret-not-a-real-secret-0123456789"
 
       - name: Run Backend Tests
         run: |

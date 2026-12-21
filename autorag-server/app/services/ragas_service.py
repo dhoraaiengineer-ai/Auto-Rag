@@ -628,7 +628,7 @@ class RAGASService:
                 run_id=run_id,
             )
             data = self._extract_json(response.content, x_trace_id=x_trace_id)
-            last_verdicts = data.get("verdicts", [])
+            last_verdicts = list(data.get("verdicts", []))
             if last_verdicts:
                 return last_verdicts
             if attempt < max_attempts - 1:

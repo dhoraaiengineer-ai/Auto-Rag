@@ -264,7 +264,7 @@ class DocumentRepository:
         mime_type: str | None = None,
         uploaded_after: str | None = None,
         uploaded_before: str | None = None,
-    ) -> Select[tuple[Document]]:
+    ) -> Select[Document]:
         stmt = select(Document).where(
             Document.organization_id == organization_id,
             Document.deleted_at.is_(None),

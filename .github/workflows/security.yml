@@ -74,6 +74,11 @@ jobs:
           cd autorag-server
           uv sync --all-groups
       - name: Run pip-audit
+        # Report-only for now: the remaining findings either have no upstream
+        # fix yet (ecdsa, orjson, python-jose) or need the langgraph-checkpoint
+        # 3.x/4.x major upgrade, which pyproject.toml pins <3.0.0. Download the
+        # pip-audit-report artifact to review. Remove this line once those land.
+        continue-on-error: true
         run: |
           cd autorag-server
           uv pip freeze | pip-audit --requirement /dev/stdin \

@@ -7,6 +7,8 @@
 
 [allowlist]
   description = "Global allowlist — test values and placeholder patterns"
+  # Match the allowlist regexes against the whole line, not just the captured secret
+  regexTarget = "line"
   regexes = [
     '''your[-_].*[-_]key''',
     '''your[-_].*[-_]here''',
@@ -15,6 +17,9 @@
     # AWS's official documentation example credentials (used in PII tests)
     '''AKIAIOSFODNN7EXAMPLE''',
     '''wJalrXUtnFEMI/K7MDENG''',
+    # Obvious placeholders / synthetic test keys in docs
+    '''paste-your-.*-here''',
+    '''AKIA[A-Z0-9]*TESTFAKE''',
   ]
   paths = [
     # .env.example templates (root, autorag-server, autorag-client) were removed
@@ -29,6 +34,10 @@
     '''autorag-server/tests/fixtures/''',
     # This config file itself
     '''security/.gitleaks.toml''',
+    # bandit config only documents the rule names in comments
+    '''security/bandit.yaml''',
+    # npm lockfile: sha512 integrity hashes trip the broad cohere-api-key rule
+    '''(^|/)package-lock\.json$''',
   ]
 
 # ── Supabase ──────────────────────────────────────────────────────────
