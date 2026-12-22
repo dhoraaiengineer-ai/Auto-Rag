@@ -26,6 +26,7 @@ import uuid
 
 import pytest
 
+from app.core.config import settings
 from app.core.state import initial_state
 
 # NOTE: `route_after_diagnosis` is the confusingly-named public alias in
@@ -74,6 +75,15 @@ class TestFailureBranch:
     Diagnoser -> Improver, with all 3 real candidates persisted."""
 
     @pytest.mark.asyncio
+    @pytest.mark.skipif(
+        not (
+            settings.euri_api_key
+            or settings.gemini_api_key
+            or settings.kimi_api_key
+            or settings.groq_api_key
+        ),
+        reason="needs a real LLM API key (Diagnoser makes a live, unmocked call)",
+    )
     async def test_low_score_faithful_run_reaches_improver_with_three_candidates(
         self,
     ) -> None:

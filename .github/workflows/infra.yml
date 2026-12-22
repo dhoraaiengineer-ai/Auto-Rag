@@ -63,7 +63,7 @@ jobs:
           for module in infra/modules/*/; do
             echo "==> Validating $module"
             cd "$module"
-            terraform init -backend=false -quiet
+            terraform init -backend=false -input=false > /dev/null
             terraform validate
             cd - > /dev/null
           done
