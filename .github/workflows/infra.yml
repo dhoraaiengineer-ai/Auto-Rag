@@ -17,10 +17,12 @@ on:
     branches: [main, development, staging]
     paths:
       - "infra/**"
+      - ".github/workflows/infra.yml"
   pull_request:
     branches: [main, development, staging]
     paths:
       - "infra/**"
+      - ".github/workflows/infra.yml"
 
 env:
   AWS_REGION: "ap-south-1"
